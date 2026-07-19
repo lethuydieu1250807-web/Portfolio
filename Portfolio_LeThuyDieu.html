@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lê Thùy Diệu — Portfolio Kỹ thuật số</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F1E8;
+    --card:#FFFFFF;
+    --ink:#1C2321;
+    --ink-soft:#4A5049;
+    --teal:#1F6F5C;
+    --teal-deep:#154E41;
+    --mustard:#F2B705;
+    --rose:#C1502E;
+    --line:#DDD6C4;
+    --tab-w:92px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;}
+  ::selection{background:var(--mustard);color:var(--ink);}
+  h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:600;margin:0;letter-spacing:-0.01em;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--teal-deep);font-weight:600;}
+  p{line-height:1.65;color:var(--ink-soft);}
+  a{color:var(--teal-deep);}
+
+  .shell{display:flex;min-height:100vh;}
+
+  .rail{position:sticky;top:0;height:100vh;width:var(--tab-w);flex:0 0 var(--tab-w);background:var(--teal-deep);
+    display:flex;flex-direction:column;align-items:center;padding:22px 0;z-index:50;}
+  .rail__brand{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Fraunces',serif;color:var(--mustard);
+    font-size:.95rem;letter-spacing:.06em;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.18);}
+  .rail__tabs{display:flex;flex-direction:column;gap:6px;width:100%;flex:1;overflow-y:auto;}
+  .tab-btn{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;
+    padding:12px 4px;color:rgba(255,255,255,.62);border-left:3px solid transparent;
+    transition:background .18s ease,color .18s ease,border-color .18s ease;text-align:center;}
+  .tab-btn .num{font-family:'IBM Plex Mono',monospace;font-size:.68rem;opacity:.75;}
+  .tab-btn .lbl{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.74rem;font-weight:600;letter-spacing:.03em;}
+  .tab-btn:hover{color:#fff;background:rgba(255,255,255,.06);}
+  .tab-btn.active{color:#fff;background:rgba(242,183,5,.14);border-left-color:var(--mustard);}
+  .tab-btn.active .num{color:var(--mustard);opacity:1;}
+
+  main{flex:1;min-width:0;}
+  .page{display:none;padding:64px clamp(20px,5vw,80px) 100px;max-width:980px;}
+  .page.active{display:block;animation:fade .45s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+  .kicker-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .chip{font-family:'IBM Plex Mono',monospace;font-size:.72rem;background:var(--ink);color:var(--paper);
+    padding:3px 10px;border-radius:2px;letter-spacing:.04em;}
+  .page h1{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:10px;}
+  .page .lede{font-size:1.05rem;max-width:640px;margin-bottom:36px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 28px;margin-bottom:22px;}
+  .card h3{font-size:1.15rem;margin-bottom:10px;color:var(--teal-deep);}
+  .card h4{font-size:.98rem;margin-bottom:8px;}
+  .card ul{margin:0;padding-left:20px;color:var(--ink-soft);}
+  .card li{margin-bottom:5px;line-height:1.55;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+
+  .goal-box{display:flex;gap:14px;background:#FBF8F1;border-left:3px solid var(--mustard);padding:16px 20px;
+    margin-bottom:30px;border-radius:0 6px 6px 0;}
+  .goal-box .icon{font-size:1.3rem;}
+  .goal-box p{margin:0;color:var(--ink);}
+
+  .prompt-block{background:var(--ink);color:#EDEAE0;font-family:'IBM Plex Mono',monospace;font-size:.85rem;
+    line-height:1.6;padding:16px 18px;border-radius:6px;margin:10px 0 16px;white-space:pre-wrap;}
+  .prompt-label{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.06em;
+    text-transform:uppercase;color:#fff;background:var(--rose);padding:2px 8px;border-radius:2px;margin-bottom:6px;}
+  .level-label{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;padding:2px 9px;
+    border-radius:20px;margin-bottom:8px;}
+  .lv-basic{background:#F1E8DD;color:#8A6A3B;}
+  .lv-improved{background:#DCEDE6;color:var(--teal-deep);}
+  .lv-advanced{background:#F2B705;color:#1C2321;}
+
+  table{width:100%;border-collapse:collapse;font-size:.88rem;margin:10px 0 4px;}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);}
+  th{font-family:'IBM Plex Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;
+    color:var(--teal-deep);background:#FBF8F1;}
+  tr:last-child td{border-bottom:none;}
+  .table-wrap{overflow-x:auto;}
+
+  .divider{height:1px;background:var(--line);margin:34px 0;}
+
+  .section-title{display:flex;align-items:baseline;gap:10px;margin:38px 0 16px;}
+  .section-title h3{font-size:1.3rem;}
+  .section-title .n{font-family:'IBM Plex Mono',monospace;color:var(--rose);font-size:.85rem;}
+
+  .principle-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
+  .principle-list li{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);padding:12px 16px;
+    border-radius:6px;align-items:flex-start;color:var(--ink);font-size:.94rem;}
+  .principle-list .pnum{font-family:'Fraunces',serif;font-weight:600;color:var(--mustard);background:var(--teal-deep);
+    width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:.78rem;flex:0 0 auto;}
+
+  .tool-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:14px 0 4px;}
+  .tool-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;}
+  .tool-card .tool-name{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;margin-bottom:8px;color:var(--teal-deep);}
+  .tool-card p{font-size:.86rem;margin:6px 0;}
+  .tool-card .plus{color:#2C7A4E;}
+  .tool-card .minus{color:var(--rose);}
+
+  .stat-strip{display:flex;gap:16px;margin:20px 0;}
+  .stat{flex:1;background:var(--teal-deep);color:#fff;border-radius:6px;padding:18px 20px;}
+  .stat .num{font-family:'Fraunces',serif;font-size:2rem;color:var(--mustard);}
+  .stat .lbl{font-size:.78rem;opacity:.85;margin-top:2px;}
+
+  .quote{font-family:'Fraunces',serif;font-style:italic;font-size:1.15rem;color:var(--teal-deep);
+    border-left:3px solid var(--teal);padding-left:18px;margin:22px 0;}
+
+  .hero{display:flex;gap:44px;align-items:flex-start;flex-wrap:wrap;}
+  .avatar{width:132px;height:132px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-deep));
+    display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:2.6rem;
+    color:var(--mustard);flex:0 0 auto;box-shadow:0 8px 24px rgba(21,78,65,.25);}
+  .info-line{display:flex;gap:8px;font-size:.92rem;margin-bottom:6px;color:var(--ink-soft);}
+  .info-line b{color:var(--ink);font-weight:600;min-width:130px;}
+
+  .toc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:10px;}
+  .toc-item{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;background:var(--card);
+    border:1px solid var(--line);border-radius:6px;padding:14px 16px;transition:transform .15s ease,border-color .15s ease;}
+  .toc-item:hover{transform:translateX(3px);border-color:var(--teal);}
+  .toc-item .tn{font-family:'IBM Plex Mono',monospace;color:var(--mustard);background:var(--teal-deep);
+    width:30px;height:30px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+    font-size:.82rem;flex:0 0 auto;}
+  .toc-item .tt{font-weight:600;font-size:.92rem;color:var(--ink);}
+  .toc-item .ts{font-size:.78rem;color:var(--ink-soft);margin-top:2px;}
+
+  .page-nav{display:flex;justify-content:space-between;margin-top:48px;border-top:1px solid var(--line);padding-top:20px;}
+  .page-nav button{all:unset;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:.8rem;
+    color:var(--teal-deep);display:flex;align-items:center;gap:6px;}
+  .page-nav button:hover{color:var(--rose);}
+  .page-nav button:focus-visible, .tab-btn:focus-visible, .toc-item:focus-visible{outline:2px solid var(--mustard);outline-offset:2px;}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .page.active{animation:none;}
+  }
+
+  @media (max-width:860px){
+    .shell{flex-direction:column;}
+    .rail{position:sticky;top:0;height:auto;width:100%;flex-direction:row;padding:10px 8px;overflow-x:auto;}
+    .rail__brand{writing-mode:horizontal-tb;transform:none;border-bottom:none;border-right:1px solid rgba(255,255,255,.18);
+      padding:0 14px 0 6px;margin:0;flex:0 0 auto;}
+    .rail__tabs{flex-direction:row;overflow-x:auto;gap:2px;}
+    .tab-btn{flex-direction:row;padding:8px 12px;border-left:none;border-bottom:3px solid transparent;white-space:nowrap;}
+    .tab-btn .lbl{writing-mode:horizontal-tb;transform:none;}
+    .tab-btn.active{border-left-color:transparent;border-bottom-color:var(--mustard);}
+    .grid-2,.grid-3,.tool-cards,.toc-grid{grid-template-columns:1fr;}
+    .stat-strip{flex-direction:column;}
+    .page{padding:40px 18px 80px;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="rail" id="rail" aria-label="Điều hướng bài tập">
+    <div class="rail__brand">Portfolio&nbsp;Số</div>
+    <div class="rail__tabs" id="railTabs"></div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ============ GIỚI THIỆU ============ -->
+    <section class="page" id="gioithieu">
+      <div class="hero">
+        <div class="avatar">TD</div>
+        <div>
+          <p class="eyebrow">Portfolio Kỹ thuật số</p>
+          <h1 style="margin-bottom:16px;">Lê Thùy Diệu</h1>
+          <div class="info-line"><b>MSSV</b><span>25040548</span></div>
+          <div class="info-line"><b>Môn học</b><span>Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo</span></div>
+          <div class="info-line"><b>Ngày hoàn thiện</b><span>24/06/2026</span></div>
+          <div class="info-line"><b>Sở thích</b><span>Khám phá công nghệ mới, viết lách và tìm hiểu cách AI hỗ trợ học tập hiệu quả hơn</span></div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2 style="font-size:1.5rem;margin-bottom:14px;">Mục tiêu Portfolio</h2>
+      <p style="max-width:680px;margin-bottom:18px;">Portfolio này tổng hợp lại sáu bài tập em đã thực hiện trong suốt môn học — từ những thao tác nền tảng như quản lý tệp tin, đến việc tìm kiếm thông tin học thuật, viết prompt hiệu quả, hợp tác trực tuyến, sáng tạo nội dung số bằng AI và cuối cùng là sử dụng AI một cách có trách nhiệm. Mục tiêu của em là:</p>
+      <div class="card">
+        <ul>
+          <li>Thể hiện các kỹ năng số đã học được một cách có hệ thống và trung thực.</li>
+          <li>Lưu trữ sản phẩm cá nhân dưới một địa chỉ duy nhất, dễ truy cập và chia sẻ.</li>
+          <li>Nhìn lại hành trình học tập của bản thân, từ đó rút ra định hướng phát triển tiếp theo.</li>
+        </ul>
+      </div>
+
+      <h2 style="font-size:1.5rem;margin:36px 0 16px;">Nội dung Portfolio</h2>
+      <div class="toc-grid">
+        <button class="toc-item" onclick="showPage('bai1')"><span class="tn">01</span><span><div class="tt">Tệp &amp; thư mục</div><div class="ts">Quản lý dữ liệu cá nhân</div></span></button>
+        <button class="toc-item" onclick="showPage('bai2')"><span class="tn">02</span><span><div class="tt">Tìm &amp; đánh giá tin</div><div class="ts">Nguồn học thuật đáng tin cậy</div></span></button>
+        <button class="toc-item" onclick="showPage('bai3')"><span class="tn">03</span><span><div class="tt">Viết Prompt hiệu quả</div><div class="ts">Ba tác vụ, ba cấp độ prompt</div></span></button>
+        <button class="toc-item" onclick="showPage('bai4')"><span class="tn">04</span><span><div class="tt">Hợp tác trực tuyến</div><div class="ts">Trello · Docs · Drive</div></span></button>
+        <button class="toc-item" onclick="showPage('bai5')"><span class="tn">05</span><span><div class="tt">AI tạo sinh nội dung</div><div class="ts">ChatGPT · OpenArt · Canva AI</div></span></button>
+        <button class="toc-item" onclick="showPage('bai6')"><span class="tn">06</span><span><div class="tt">AI có trách nhiệm</div><div class="ts">Chính sách, đạo đức, nguyên tắc</div></span></button>
+      </div>
+
+      <div class="page-nav">
+        <span></span>
+        <button onclick="showPage('bai1')">Bắt đầu với Bài 1 →</button>
+      </div>
+    </section>
+
+    <!-- ============ BÀI 1 ============ -->
+    <section class="page" id="bai1">
+      <div class="kicker-row"><span class="chip">Bài 1 · Mục 1.4</span></div>
+      <h1>Thao tác cơ bản với tệp tin và thư mục</h1>
+      <p class="lede">Xây dựng một cấu trúc thư mục gọn gàng, dễ điều hướng và thực hành trọn vẹn vòng đời của một tệp tin — từ lúc tạo ra đến lúc phục hồi từ Thùng rác.</p>
+
+      <div class="goal-box"><span class="icon">🎯</span><p>Thiết lập cấu trúc thư mục tối ưu và quy tắc đặt tên nhất quán, đồng thời thực hành các thao tác tệp tin thiết yếu trên Windows.</p></div>
+
+      <div class="card">
+        <h3>Cấu trúc thư mục đã thiết lập</h3>
+        <p style="margin-bottom:10px;">Toàn bộ dữ liệu thực hành được gom vào một thư mục gốc duy nhất, đặt tên theo quy tắc <code>ThucHanh_&lt;HọTên&gt;</code>, bên trong có thư mục con <b>TaiLieu</b> dùng để lưu bản sao và tệp đã di chuyển:</p>
+        <div class="prompt-block">D:\ThucHanh_LeThuyDieu\
+ ├─ GhiChuQuanTrong.txt
+ └─ TaiLieu\
+     ├─ GhiChuQuanTrong.txt   (bản sao — Copy &amp; Paste)
+     └─ DiChuyen.txt          (đã Cut &amp; Paste sang đây)</div>
+        <p><b>Quy tắc đặt tên:</b> không dấu, không khoảng trắng, viết hoa chữ cái đầu mỗi từ (PascalCase) — ví dụ <code>GhiChuQuanTrong.txt</code> — giúp tên tệp ngắn gọn, dễ tìm kiếm và tương thích với mọi hệ điều hành.</p>
+      </div>
+
+      <div class="section-title"><span class="n">quy trình</span><h3>Các thao tác đã thực hành</h3></div>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Tạo mới</h4>
+          <ul>
+            <li>Tạo thư mục gốc và thư mục con <b>TaiLieu</b> bằng New → Folder.</li>
+            <li>Tạo tệp văn bản mới bằng New → Text Document.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Đổi tên</h4>
+          <ul>
+            <li>Đổi <code>GhiChu.txt</code> → <code>GhiChuQuanTrong.txt</code> để tên phản ánh đúng nội dung.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Sao chép &amp; di chuyển</h4>
+          <ul>
+            <li><b>Copy &amp; Paste:</b> nhân bản tệp sang thư mục TaiLieu, giữ nguyên bản gốc.</li>
+            <li><b>Cut &amp; Paste:</b> chuyển hẳn tệp sang vị trí mới, không còn ở nơi cũ.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Xóa &amp; khôi phục</h4>
+          <ul>
+            <li><b>Delete:</b> chuyển tệp vào Thùng rác, có thể khôi phục.</li>
+            <li><b>Shift + Delete:</b> xóa vĩnh viễn, không qua Thùng rác — dùng thận trọng.</li>
+            <li><b>Restore:</b> khôi phục tệp về đúng vị trí ban đầu từ Recycle Bin.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="quote">"Một cấu trúc thư mục logic và quy tắc đặt tên nhất quán là nền tảng để quản lý dữ liệu cá nhân hiệu quả trong suốt quá trình học tập."</div>
+
+      <div class="page-nav">
+        <button onclick="showPage('gioithieu')">← Giới thiệu</button>
+        <button onclick="showPage('bai2')">Bài 2: Tìm &amp; đánh giá tin →</button>
+      </div>
+    </section>
+
+    <!-- ============ BÀI 2 ============ -->
+    <section class="page" id="bai2">
+      <div class="kicker-row"><span class="chip">Bài 2 · Mục 2.4</span></div>
+      <h1>Tìm kiếm và đánh giá thông tin học thuật</h1>
+      <p class="lede">Chủ đề nghiên cứu: <b>Ảnh hưởng của Trí tuệ nhân tạo (AI) đến việc học ngoại ngữ của sinh viên đại học.</b></p>
+
+      <div class="goal-box"><span class="icon">🔍</span><p>Tìm kiếm và đánh giá độ tin cậy của mười nguồn tài liệu học thuật dựa trên năm tiêu chí: tác giả, nhà xuất bản, phương pháp nghiên cứu, số lượng trích dẫn và tính cập nhật.</p></div>
+
+      <div class="stat-strip">
+        <div class="stat"><div class="num">10</div><div class="lbl">nguồn tài liệu được đánh giá</div></div>
+        <div class="stat"><div class="num">5</div><div class="lbl">tiêu chí đánh giá độ tin cậy</div></div>
+        <div class="stat"><div class="num">8/10</div><div class="lbl">nguồn đạt độ tin cậy "Rất cao"</div></div>
+      </div>
+
+      <div class="card table-wrap">
+        <h3>Bảng đánh giá nguồn tài liệu (rút gọn)</h3>
+        <table>
+          <thead><tr><th>Nguồn</th><th>Nhà xuất bản</th><th>Phương pháp</th><th>Năm</th><th>Độ tin cậy</th></tr></thead>
+          <tbody>
+            <tr><td>Kasneci et al. (2023)</td><td>Nature Portfolio</td><td>Tổng quan</td><td>2023</td><td>Rất cao</td></tr>
+            <tr><td>Zawacki-Richter et al. (2019)</td><td>Int. J. Educ. Technology in HE</td><td>Tổng quan hệ thống</td><td>2019</td><td>Rất cao</td></tr>
+            <tr><td>Crompton &amp; Burke (2023)</td><td>Springer</td><td>Tổng quan hệ thống</td><td>2023</td><td>Rất cao</td></tr>
+            <tr><td>UNESCO (2023)</td><td>UNESCO</td><td>Báo cáo chính sách</td><td>2023</td><td>Rất cao</td></tr>
+            <tr><td>OECD (2021)</td><td>OECD Publishing</td><td>Báo cáo nghiên cứu</td><td>2021</td><td>Rất cao</td></tr>
+            <tr><td>Holmes et al. (2022)</td><td>Routledge</td><td>Sách học thuật</td><td>2022</td><td>Rất cao</td></tr>
+            <tr><td>Tlili et al. (2023)</td><td>Smart Learning Environments</td><td>Phân tích &amp; thảo luận</td><td>2023</td><td>Cao</td></tr>
+            <tr><td>Luckin et al. (2016)</td><td>Pearson</td><td>Báo cáo nghiên cứu</td><td>2016</td><td>Cao</td></tr>
+            <tr><td>Hwang &amp; Tu (2021)</td><td>Educ. Technology &amp; Society</td><td>Tổng quan</td><td>2021</td><td>Cao</td></tr>
+            <tr><td>Holmes, Bialik &amp; Fadel (2019)</td><td>Center for Curriculum Redesign</td><td>Tổng quan</td><td>2019</td><td>Cao</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Trích dẫn tham khảo (định dạng APA)</h3>
+        <ul>
+          <li>Kasneci, E. et al. (2023) 'ChatGPT for good?', <i>Learning and Individual Differences</i>, 103.</li>
+          <li>Zawacki-Richter, O. et al. (2019) 'Systematic review of AI in higher education', <i>IJETHE</i>, 16(39).</li>
+          <li>UNESCO (2023) <i>Guidance for Generative AI in Education and Research.</i> Paris: UNESCO.</li>
+          <li>OECD (2021) <i>OECD Digital Education Outlook 2021.</i> Paris: OECD Publishing.</li>
+          <li>… và 6 nguồn khác — xem danh mục đầy đủ trong báo cáo gốc.</li>
+        </ul>
+      </div>
+
+      <div class="page-nav">
+        <button onclick="showPage('bai1')">← Bài 1: Tệp &amp; thư mục</button>
+        <button onclick="showPage('bai3')">Bài 3: Viết Prompt →</button>
+      </div>
+    </section>
+
+    <!-- ============ BÀI 3 ============ -->
+    <section class="page" id="bai3">
+      <div class="kicker-row"><span class="chip">Bài 3 · Mục 3.4</span></div>
+      <h1>Viết Prompt hiệu quả cho các tác vụ học tập</h1>
+      <p class="lede">Thử nghiệm ba cấp độ prompt — cơ bản, cải tiến, nâng cao — trên ba tác vụ học tập quen thuộc để tìm ra công thức viết prompt hiệu quả.</p>
+
+      <div class="goal-box"><span class="icon">✍️</span><p>So sánh chất lượng đầu ra của AI khi prompt được viết ở các mức độ chi tiết khác nhau, từ đó rút ra nguyên tắc viết prompt phục vụ học tập.</p></div>
+
+      <div class="section-title"><span class="n">tác vụ 01</span><h3>Tóm tắt tài liệu học thuật</h3></div>
+      <div class="card">
+        <span class="level-label lv-basic">Cơ bản</span>
+        <div class="prompt-block">"Hãy tóm tắt bài viết này."</div>
+        <span class="level-label lv-improved">Cải tiến</span>
+        <div class="prompt-block">"Hãy tóm tắt bài viết dưới đây thành khoảng 150 từ, dùng ngôn ngữ đơn giản cho sinh viên năm nhất. Nêu rõ: chủ đề chính — luận điểm quan trọng — kết luận của tác giả."</div>
+        <span class="level-label lv-advanced">Nâng cao</span>
+        <div class="prompt-block">"Bạn là trợ lý học thuật cho sinh viên đại học. Tóm tắt bài báo theo cấu trúc học thuật: (1) chủ đề trung tâm, (2) 3–5 luận điểm, (3) kết luận, (4) giữ 150–180 từ, (5) văn phong học thuật dễ hiểu, (6) thêm 3 từ khóa quan trọng."</div>
+        <p style="margin-top:8px;"><b>Kết quả:</b> prompt cơ bản cho bản tóm tắt ngắn, thiếu trọng tâm; prompt nâng cao cho kết quả có cấu trúc rõ ràng, đúng độ dài và kèm từ khóa hỗ trợ ghi nhớ.</p>
+      </div>
+
+      <div class="section-title"><span class="n">tác vụ 02</span><h3>Giải thích khái niệm phức tạp — <i>Blockchain</i></h3></div>
+      <div class="card">
+        <span class="level-label lv-basic">Cơ bản</span>
+        <div class="prompt-block">"Giải thích blockchain là gì."</div>
+        <span class="level-label lv-improved">Cải tiến</span>
+        <div class="prompt-block">"Hãy giải thích khái niệm blockchain bằng ngôn ngữ đơn giản cho sinh viên năm nhất. Bao gồm: định nghĩa, cách hoạt động cơ bản, ví dụ thực tế, ưu điểm và hạn chế."</div>
+        <span class="level-label lv-advanced">Nâng cao</span>
+        <div class="prompt-block">"Bạn là giảng viên CNTT giảng cho sinh viên không chuyên. Giải thích Blockchain: (1) ngôn ngữ đơn giản, (2) ví dụ thực tế, (3) so sánh với lưu trữ dữ liệu truyền thống, (4) trình bày theo mục ngắn, (5) kết thúc bằng 'Tóm tắt nhanh' 3 ý, (6) ~300 từ."</div>
+      </div>
+
+      <div class="section-title"><span class="n">tác vụ 03</span><h3>Tạo bộ câu hỏi ôn tập — <i>An toàn trên mạng xã hội</i></h3></div>
+      <div class="card">
+        <span class="level-label lv-advanced">Prompt nâng cao (rút gọn)</span>
+        <div class="prompt-block">"Bạn là giảng viên kỹ năng số. Tạo 5 câu trắc nghiệm + 5 câu tự luận về 'An toàn trên mạng xã hội', phân chia độ khó từ dễ đến nâng cao, có đáp án và giải thích ngắn, trình bày theo bảng, kết bằng 3 lời khuyên thực tế."</div>
+      </div>
+
+      <div class="card table-wrap">
+        <h3>So sánh hiệu quả ba cấp độ prompt (tổng hợp 3 tác vụ)</h3>
+        <table>
+          <thead><tr><th>Tiêu chí</th><th>Prompt cơ bản</th><th>Prompt cải tiến</th><th>Prompt nâng cao</th></tr></thead>
+          <tbody>
+            <tr><td>Độ rõ ràng / dễ hiểu</td><td>Thấp</td><td>Khá tốt</td><td>Rất tốt</td></tr>
+            <tr><td>Độ đầy đủ nội dung</td><td>Thiếu ý</td><td>Khá đầy đủ</td><td>Rất đầy đủ</td></tr>
+            <tr><td>Cấu trúc trình bày</td><td>Không rõ</td><td>Có cấu trúc</td><td>Chuyên nghiệp</td></tr>
+            <tr><td>Hỗ trợ việc học</td><td>Ít</td><td>Khá tốt</td><td>Rất tốt</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title"><span class="n">rút ra</span><h3>Nguyên tắc viết prompt hiệu quả</h3></div>
+      <ul class="principle-list">
+        <li><span class="pnum">1</span>Xác định rõ mục tiêu của tác vụ trước khi viết prompt.</li>
+        <li><span class="pnum">2</span>Chỉ định vai trò cụ thể cho AI (ví dụ: "bạn là trợ lý học thuật").</li>
+        <li><span class="pnum">3</span>Quy định rõ cấu trúc và định dạng đầu ra mong muốn.</li>
+        <li><span class="pnum">4</span>Xác định rõ đối tượng người đọc để AI điều chỉnh văn phong.</li>
+        <li><span class="pnum">5</span>Đưa ra ràng buộc cụ thể: độ dài, số lượng, mức độ khó.</li>
+        <li><span class="pnum">6</span>Kết hợp nhiều kỹ thuật prompt engineering trong cùng một yêu cầu.</li>
+      </ul>
+
+      <div class="page-nav">
+        <button onclick="showPage('bai2')">← Bài 2: Tìm &amp; đánh giá tin</button>
+        <button onclick="showPage('bai4')">Bài 4: Hợp tác trực tuyến →</button>
+      </div>
+    </section>
+
+    <!-- ============ BÀI 4 ============ -->
+    <section class="page" id="bai4">
+      <div class="kicker-row"><span class="chip">Bài 4 · Mục 4.4</span></div>
+      <h1>Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</h1>
+      <p class="lede">Trải nghiệm cá nhân khi phối hợp cùng nhóm bằng ba công cụ: Trello, Google Docs và Google Drive.</p>
+
+      <div class="goal-box"><span class="icon">🤝</span><p>Ghi lại vai trò cá nhân, hiệu quả của từng công cụ, các khó khăn gặp phải trong quá trình làm việc nhóm và cách khắc phục.</p></div>
+
+      <div class="card">
+        <h3>Vai trò cá nhân trong dự án</h3>
+        <ul>
+          <li>Theo dõi tiến độ công việc chung của nhóm.</li>
+          <li>Viết và chỉnh sửa nội dung báo cáo được phân công.</li>
+          <li>Tổng hợp tài liệu, quản lý thư mục lưu trữ.</li>
+          <li>Trao đổi với các thành viên về thời hạn hoàn thành.</li>
+        </ul>
+      </div>
+
+      <div class="tool-cards">
+        <div class="tool-card">
+          <div class="tool-name">Trello</div>
+          <p>Quản lý tiến độ theo luồng To Do → Doing → Done, đặt deadline cho từng nhiệm vụ.</p>
+          <p class="plus">+ Dễ theo dõi tiến độ, không bỏ sót việc.</p>
+          <p class="minus">− Ban đầu mất thời gian làm quen giao diện.</p>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Google Docs</div>
+          <p>Viết báo cáo chung, góp ý bằng Comment, theo dõi lịch sử chỉnh sửa.</p>
+          <p class="plus">+ Nhiều người chỉnh sửa cùng lúc, không cần gửi qua lại nhiều bản.</p>
+          <p class="minus">− Dễ xáo trộn bố cục nếu nhiều người sửa cùng lúc.</p>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Google Drive</div>
+          <p>Lưu trữ tài liệu tập trung, đặt tên file thống nhất theo phiên bản.</p>
+          <p class="plus">+ Truy cập mọi nơi, không mất dữ liệu khi đổi thiết bị.</p>
+          <p class="minus">− Cần quản lý quyền truy cập cẩn thận.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Ba khó khăn chính &amp; cách khắc phục</h3>
+        <ul>
+          <li><b>Thành viên hoàn thành chậm</b> → dùng Trello để theo dõi deadline và nhắc nhở thường xuyên.</li>
+          <li><b>Nhiều phiên bản tài liệu khác nhau</b> → thống nhất chỉ dùng một file Google Docs duy nhất.</li>
+          <li><b>Khó theo dõi ai đã chỉnh sửa</b> → dùng Version History để kiểm tra lịch sử chỉnh sửa.</li>
+        </ul>
+      </div>
+
+      <div class="quote">"Việc sử dụng công cụ hợp tác trực tuyến không chỉ giúp quản lý nhiệm vụ mà còn rèn cho em kỹ năng chủ động trao đổi và giải quyết vấn đề phát sinh trong nhóm."</div>
+
+      <div class="page-nav">
+        <button onclick="showPage('bai3')">← Bài 3: Viết Prompt</button>
+        <button onclick="showPage('bai5')">Bài 5: AI tạo sinh →</button>
+      </div>
+    </section>
+
+    <!-- ============ BÀI 5 ============ -->
+    <section class="page" id="bai5">
+      <div class="kicker-row"><span class="chip">Bài 5 · Mục 5.4</span></div>
+      <h1>Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</h1>
+      <p class="lede">Đề tài: <b>AI đang thay đổi việc học tập của sinh viên như thế nào?</b> — một bài thuyết trình được hoàn thiện bằng cách kết hợp ba công cụ AI tạo sinh.</p>
+
+      <div class="goal-box"><span class="icon">🎨</span><p>Trưng bày quy trình tạo nội dung số hoàn chỉnh — từ ý tưởng, kịch bản, hình ảnh đến thiết kế — với sự hỗ trợ của AI.</p></div>
+
+      <div class="stat-strip">
+        <div class="stat"><div class="num">3</div><div class="lbl">công cụ AI phối hợp</div></div>
+        <div class="stat"><div class="num">60%</div><div class="lbl">đóng góp cá nhân</div></div>
+        <div class="stat"><div class="num">40%</div><div class="lbl">hỗ trợ từ AI</div></div>
+      </div>
+
+      <div class="tool-cards">
+        <div class="tool-card">
+          <div class="tool-name">ChatGPT</div>
+          <p>Tìm ý tưởng chủ đề, xây dựng kịch bản video, viết lời thuyết minh.</p>
+          <p class="plus">+ Tạo ý tưởng nhanh, nội dung logic.</p>
+          <p class="minus">− Thông tin đôi khi khái quát, cần bổ sung ví dụ thực tế.</p>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">OpenArt</div>
+          <p>Tạo hình ảnh minh họa cho bài thuyết trình từ mô tả bằng tiếng Anh.</p>
+          <p class="plus">+ Hình ảnh sáng tạo, không cần tìm ảnh có sẵn trên mạng.</p>
+          <p class="minus">− Một số chi tiết chưa thực tế, cần tạo lại nhiều lần.</p>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Canva AI (Tera)</div>
+          <p>Thiết kế bài thuyết trình hoàn chỉnh từ nội dung và hình ảnh đã có.</p>
+          <p class="plus">+ Giao diện dễ dùng, nhiều mẫu chuyên nghiệp.</p>
+          <p class="minus">− Cần chỉnh sửa thêm để tạo dấu ấn cá nhân.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Quy trình hoàn thiện sản phẩm</h3>
+        <p style="margin-bottom:6px;"><b>Nội dung</b> (ChatGPT) → rút ngắn câu dài, bổ sung ví dụ thực tế từ môi trường đại học, thêm nhận xét cá nhân.</p>
+        <p style="margin-bottom:6px;"><b>Hình ảnh</b> (OpenArt) → cắt ghép, sắp xếp lại bố cục, thêm tiêu đề và chú thích.</p>
+        <p style="margin-bottom:0;"><b>Thiết kế</b> (Canva AI) → đổi màu sắc cho phù hợp chủ đề công nghệ, thêm logo trường.</p>
+      </div>
+
+      <div class="card">
+        <h3>Bố cục bài thuyết trình cuối cùng</h3>
+        <ul>
+          <li><b>Mở đầu:</b> giới thiệu khái quát về AI.</li>
+          <li><b>Nội dung:</b> AI hỗ trợ học tập — nghiên cứu — làm việc nhóm — sáng tạo nội dung.</li>
+          <li><b>Kết thúc:</b> đánh giá vai trò của AI trong tương lai giáo dục.</li>
+        </ul>
+      </div>
+
+      <div class="quote">"AI là công cụ hỗ trợ sáng tạo mạnh mẽ, nhưng yếu tố quyết định chất lượng sản phẩm cuối cùng vẫn là tư duy, kiến thức và sự sáng tạo của con người."</div>
+
+      <div class="page-nav">
+        <button onclick="showPage('bai4')">← Bài 4: Hợp tác trực tuyến</button>
+        <button onclick="showPage('bai6')">Bài 6: AI có trách nhiệm →</button>
+      </div>
+    </section>
+
+    <!-- ============ BÀI 6 ============ -->
+    <section class="page" id="bai6">
+      <div class="kicker-row"><span class="chip">Bài 6 · Mục 6.4</span></div>
+      <h1>Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</h1>
+      <p class="lede">Nghiên cứu chính sách của trường, thực hành khai báo minh bạch việc dùng AI, và đúc kết một bộ nguyên tắc cá nhân.</p>
+
+      <div class="goal-box"><span class="icon">🧭</span><p>Trình bày bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm, được xây dựng dựa trên chính sách của trường và các phân tích đạo đức đã thực hiện.</p></div>
+
+      <div class="section-title"><span class="n">chính sách</span><h3>VinUniversity &amp; UEH</h3></div>
+      <div class="card">
+        <p style="margin-bottom:10px;">VinUniversity ban hành bộ hướng dẫn <i>"Guidelines on Student Use of Generative AI"</i>: AI là công cụ hỗ trợ, không thay thế tư duy; sinh viên phải công khai việc sử dụng AI và chịu trách nhiệm với sản phẩm cuối. UEH tập trung mạnh vào kiểm soát đạo văn và xử lý vi phạm liên quan đến AI.</p>
+        <p style="margin:0;"><b>Điểm chung:</b> khuyến khích AI như công cụ hỗ trợ, đề cao tính minh bạch, yêu cầu sinh viên chịu trách nhiệm với nội dung cuối cùng.</p>
+      </div>
+
+      <div class="section-title"><span class="n">thực hành</span><h3>Nhiệm vụ đã chọn: bài thuyết trình "Tác động của mạng xã hội đến sinh viên đại học"</h3></div>
+      <div class="card">
+        <span class="prompt-label">Prompt 1</span>
+        <div class="prompt-block">Hãy liệt kê các tác động tích cực và tiêu cực của mạng xã hội đối với sinh viên đại học.</div>
+        <span class="prompt-label">Prompt 2</span>
+        <div class="prompt-block">Hãy lập dàn ý cho bài thuyết trình 5 phút về tác động của mạng xã hội đối với sinh viên.</div>
+        <span class="prompt-label">Prompt 3</span>
+        <div class="prompt-block">Đề xuất 3 giải pháp giúp sinh viên sử dụng mạng xã hội có trách nhiệm.</div>
+      </div>
+
+      <div class="card">
+        <h3>Quy trình đánh giá &amp; chỉnh sửa đầu ra AI</h3>
+        <ul>
+          <li><b>Bước 1 — Kiểm tra tính chính xác:</b> đối chiếu với tài liệu học thuật.</li>
+          <li><b>Bước 2 — Bổ sung ví dụ thực tế:</b> thêm ví dụ về TikTok, hiện tượng nghiện mạng xã hội.</li>
+          <li><b>Bước 3 — Điều chỉnh ngôn ngữ:</b> viết lại theo phong cách và đối tượng người nghe của mình.</li>
+          <li><b>Bước 4 — Tích hợp có chọn lọc:</b> chỉ dùng AI để gợi ý ý tưởng, xây dựng cấu trúc, tóm tắt — nội dung cuối do bản thân biên tập.</li>
+        </ul>
+      </div>
+
+      <div class="section-title"><span class="n">nguyên tắc</span><h3>Bộ nguyên tắc cá nhân về AI có trách nhiệm</h3></div>
+      <ul class="principle-list">
+        <li><span class="pnum">1</span>Sử dụng AI để hỗ trợ tư duy, không thay thế tư duy.</li>
+        <li><span class="pnum">2</span>Luôn kiểm chứng thông tin do AI cung cấp trước khi sử dụng.</li>
+        <li><span class="pnum">3</span>Minh bạch về việc sử dụng AI trong bài tập và nghiên cứu.</li>
+        <li><span class="pnum">4</span>Không sao chép nguyên văn nội dung AI tạo ra.</li>
+        <li><span class="pnum">5</span>Tôn trọng quyền sở hữu trí tuệ và trích dẫn đầy đủ nguồn tài liệu.</li>
+        <li><span class="pnum">6</span>Không sử dụng AI để gian lận trong kiểm tra, thi cử.</li>
+        <li><span class="pnum">7</span>Liên tục phát triển kỹ năng cá nhân thay vì phụ thuộc hoàn toàn vào AI.</li>
+      </ul>
+
+      <div class="page-nav">
+        <button onclick="showPage('bai5')">← Bài 5: AI tạo sinh</button>
+        <button onclick="showPage('tongket')">Trang tổng kết →</button>
+      </div>
+    </section>
+
+    <!-- ============ TỔNG KẾT ============ -->
+    <section class="page" id="tongket">
+      <div class="kicker-row"><span class="chip">Trang tổng kết</span></div>
+      <h1>Nhìn lại hành trình</h1>
+      <p class="lede">Sáu bài tập, sáu kỹ năng số nền tảng — cùng nhìn lại những gì em đã học được qua quá trình xây dựng Portfolio này.</p>
+
+      <div class="card">
+        <h3>Những kiến thức &amp; kỹ năng quan trọng nhất</h3>
+        <ul>
+          <li>Quản lý dữ liệu cá nhân một cách khoa học, từ đặt tên tệp đến sao lưu và khôi phục.</li>
+          <li>Đánh giá độ tin cậy của nguồn tài liệu học thuật dựa trên tiêu chí rõ ràng thay vì cảm tính.</li>
+          <li>Viết prompt có cấu trúc — xác định vai trò, định dạng và ràng buộc — để khai thác AI hiệu quả hơn.</li>
+          <li>Phối hợp nhóm bằng công cụ trực tuyến, chủ động quản lý thời gian và giao tiếp.</li>
+          <li>Kết hợp nhiều công cụ AI tạo sinh trong một quy trình sáng tạo nội dung hoàn chỉnh.</li>
+          <li>Hiểu ranh giới giữa hỗ trợ hợp lý và gian lận học thuật khi dùng AI, và xây dựng nguyên tắc sử dụng cho riêng mình.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Điều tâm đắc nhất &amp; thách thức đã gặp</h3>
+        <p>Điều em tâm đắc nhất là nhận ra AI phát huy hiệu quả cao nhất khi được dùng như một "người hỗ trợ tư duy" chứ không phải "người làm thay" — bài học này xuyên suốt cả sáu bài tập, từ viết prompt, sáng tạo nội dung cho đến đạo đức sử dụng AI. Thách thức lớn nhất là giữ được sự cân bằng: vừa tận dụng tốc độ mà AI mang lại, vừa đảm bảo mình thực sự hiểu và làm chủ nội dung cuối cùng, thay vì chỉ sao chép kết quả.</p>
+      </div>
+
+      <div class="quote">"Học thật — Hiểu thật — Sử dụng AI có trách nhiệm."</div>
+
+      <div class="page-nav">
+        <button onclick="showPage('bai6')">← Bài 6: AI có trách nhiệm</button>
+        <button onclick="showPage('gioithieu')">Về trang Giới thiệu →</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+const pages = [
+  {id:'gioithieu', num:'—', label:'Giới thiệu'},
+  {id:'bai1', num:'01', label:'Tệp & thư mục'},
+  {id:'bai2', num:'02', label:'Tìm & đánh giá tin'},
+  {id:'bai3', num:'03', label:'Viết Prompt'},
+  {id:'bai4', num:'04', label:'Hợp tác trực tuyến'},
+  {id:'bai5', num:'05', label:'AI tạo sinh'},
+  {id:'bai6', num:'06', label:'AI có trách nhiệm'},
+  {id:'tongket', num:'✓', label:'Tổng kết'},
+];
+
+const railTabs = document.getElementById('railTabs');
+pages.forEach(p=>{
+  const b = document.createElement('button');
+  b.className='tab-btn';
+  b.dataset.target = p.id;
+  b.innerHTML = `<span class="num">${p.num}</span><span class="lbl">${p.label}</span>`;
+  b.onclick = ()=>showPage(p.id);
+  railTabs.appendChild(b);
+});
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(el=>el.classList.toggle('active', el.dataset.target===id));
+  window.scrollTo(0,0);
+  history.replaceState(null,'','#'+id);
+}
+
+const initial = location.hash ? location.hash.slice(1) : 'gioithieu';
+showPage(pages.some(p=>p.id===initial) ? initial : 'gioithieu');
+</script>
+</body>
+</html>
